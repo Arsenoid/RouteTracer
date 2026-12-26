@@ -1,0 +1,10 @@
+.git
+.gitignore
+.idea
+.cursor
+target
+*.iml
+.DS_Store
+HELP.md
+TELEMETRY_IMPLEMENTATION_PLAN.md
+HOMEWORK_DOCKER_CI_CD_PLAN.md
