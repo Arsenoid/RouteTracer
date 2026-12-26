@@ -112,15 +112,13 @@ CREATE DATABASE transport_company_db;
 
 ### Переменные окружения
 
-Подключение задаётся в `src/main/resources/application.yaml`. Для локального запуска можно экспортировать:
+Подключение задаётся в `src/main/resources/application.yaml`. По умолчанию используются `localhost`, пользователь `postgres` и пустой пароль. Для конкретной среды значения перекрываются переменными окружения Spring Boot:
 
 ```bash
 export SPRING_DATASOURCE_URL="jdbc:postgresql://localhost:5432/transport_company_db"
 export SPRING_DATASOURCE_USERNAME="postgres"
 export SPRING_DATASOURCE_PASSWORD="your_password"
 ```
-
-Если `SPRING_DATASOURCE_USERNAME` не задан, по умолчанию используется системное имя пользователя ОС (`${USER}`).
 
 ### Сборка и запуск
 
