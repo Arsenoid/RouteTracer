@@ -152,6 +152,60 @@ java -jar target/RouteTracer-0.0.1-SNAPSHOT.jar
 
 ---
 
+## Запуск в Docker
+
+Нужны Docker и Docker Compose. Приложению нужна PostgreSQL, поэтому Compose поднимает и базу, и само приложение.
+
+### Из репозитория
+
+Это основной способ для тех, кто клонировал проект:
+
+```bash
+git clone https://github.com/Arsenoid/RouteTracer.git
+cd RouteTracer
+docker compose up --build
+```
+
+Compose соберёт образ из `Dockerfile` и запустит контейнеры. Приложение: **http://localhost:8080**
+
+Остановка:
+
+```bash
+docker compose down
+```
+
+### Опубликованный образ
+
+Образ также лежит в GitHub Container Registry:
+
+```text
+ghcr.io/arsenoid/routetracer:0.0.1-dcb485a
+```
+
+Тот же образ доступен по тегу `sha-dcb485a`.
+
+Скачать его можно так:
+
+```bash
+docker pull ghcr.io/arsenoid/routetracer:0.0.1-dcb485a
+```
+
+Чтобы запустить именно этот образ, а не локальную сборку, в `docker-compose.yml` у сервиса `app` нужно убрать `build: .` и указать:
+
+```yaml
+image: ghcr.io/arsenoid/routetracer:0.0.1-dcb485a
+```
+
+После этого:
+
+```bash
+docker compose up
+```
+
+Для обычного запуска из репозитория этот шаг не нужен.
+
+---
+
 ## Лицензия и авторство
 
-Учебный проект; использование и распространение — по согласованию с автором.
+Pet-проект: личная разработка для практики и экспериментов; использование и распространение — по согласованию с автором.
